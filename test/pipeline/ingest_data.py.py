@@ -55,7 +55,7 @@ print(pd.io.sql.get_schema(df, name='yellow_taxi_data', con=engine))
 
 def run():
 
-
+    target_table = "yellow_taxi_data"
     chunksize = 100000
 
     df_iter = pd.read_csv(
@@ -73,7 +73,7 @@ def run():
         if first:
             # Create table schema (no data)
             df_chunk.head(0).to_sql(
-                name="yellow_taxi_data",
+                name=target_table,
                 con=engine,
                 if_exists="replace"
             )
@@ -82,9 +82,12 @@ def run():
 
         # Insert chunk
         df_chunk.to_sql(
-            name="yellow_taxi_data",
+            name=target_table,
             con=engine,
             if_exists="append"
         )
 
         print("Inserted:", len(df_chunk))
+
+        if __name__ == "__main__":
+            run()
